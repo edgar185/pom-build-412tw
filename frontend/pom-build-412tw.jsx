@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from "react";
-import { Lock, Unlock, TrendingDown, ListChecks, ScrollText, AlertTriangle, CheckCircle2, XCircle, Plus, Zap, Shield, ArrowLeftRight, FlaskConical, BarChart3, GitCompare, Sparkles, Upload, ChevronDown, ChevronRight, Menu, X } from "lucide-react";
+import { Lock, Unlock, TrendingDown, ListChecks, ScrollText, AlertTriangle, CheckCircle2, XCircle, Plus, Zap, Shield, ArrowLeftRight, FlaskConical, BarChart3, GitCompare, Sparkles, Upload, ChevronDown, ChevronRight } from "lucide-react";
 
 // ── Palette ────────────────────────────────────────────────────────────────
 const C = {
@@ -87,7 +87,6 @@ export default function PomBuild() {
   const [ufrs, setUfrs] = useState(INITIAL_UFRS);
   const [log, setLog] = useState([{ t: "Cycle opened", d: "POM FY29–33 wing build initialized from FY28 PB position. Baseline scenario 'PB Position' saved automatically.", kind: "ok" }]);
   const [tab, setTab] = useState("mark");
-  const [menuOpen, setMenuOpen] = useState(false);
   const [ufrUnit, setUfrUnit] = useState("All");
   const [capUnit, setCapUnit] = useState("411 FLTS");
   const [expandedPe, setExpandedPe] = useState(null);
@@ -446,41 +445,16 @@ export default function PomBuild() {
 
         {/* Right rail */}
         <section style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-          {(() => {
-            const PRIMARY = [["mark", "Mark", Plus], ["offset", "Offset", ArrowLeftRight], ["drill", "Drill", TrendingDown], ["ufr", "UFRs", ListChecks]];
-            const MORE = [["exercise", "Exercises", FlaskConical], ["caps", "Capabilities", Shield], ["analytics", "Analytics", BarChart3], ["scenarios", "Scenarios", GitCompare], ["ai", "AI Assistant", Sparkles], ["import", "Import Marks", Upload], ["log", "Activity Log", ScrollText]];
-            const moreActive = MORE.find(([id]) => id === tab);
-            return (
-              <div style={{ position: "relative" }}>
-                <div style={{ display: "flex", gap: 5 }}>
-                  {PRIMARY.map(([id, lbl, Icon]) => (
-                    <button key={id} onClick={() => { setTab(id); setMenuOpen(false); }}
-                      style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 4, padding: "8px 2px", fontSize: 12, fontWeight: 600, borderRadius: 8, cursor: "pointer", whiteSpace: "nowrap",
-                        border: `1px solid ${tab === id ? C.afBlue : C.line}`, background: tab === id ? C.afBlue : C.panel, color: tab === id ? "#fff" : C.ink }}>
-                      <Icon size={12} /> {lbl}
-                    </button>))}
-                  <button onClick={() => setMenuOpen((o) => !o)} aria-label="More pages" aria-expanded={menuOpen}
-                    style={{ flex: moreActive ? 1.4 : 0.6, display: "flex", alignItems: "center", justifyContent: "center", gap: 5, padding: "8px 6px", fontSize: 12, fontWeight: 600, borderRadius: 8, cursor: "pointer", whiteSpace: "nowrap",
-                      border: `1px solid ${moreActive ? C.afBlue : C.line}`, background: moreActive ? C.afBlue : C.panel, color: moreActive ? "#fff" : C.ink }}>
-                    {menuOpen ? <X size={15} /> : <Menu size={15} />}
-                    {moreActive && !menuOpen && moreActive[1]}
-                  </button>
-                </div>
-                {menuOpen && (
-                  <div style={{ position: "absolute", top: "calc(100% + 6px)", right: 0, zIndex: 20, background: C.panel, border: `1px solid ${C.line}`, borderRadius: 10, boxShadow: "0 8px 24px rgba(16,28,51,0.14)", padding: 6, minWidth: 200 }}>
-                    <div style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: C.mut, padding: "6px 10px 4px" }}>More pages</div>
-                    {MORE.map(([id, lbl, Icon]) => (
-                      <button key={id} onClick={() => { setTab(id); setMenuOpen(false); }}
-                        style={{ display: "flex", alignItems: "center", gap: 9, width: "100%", textAlign: "left", padding: "8px 10px", fontSize: 13, fontWeight: 600, borderRadius: 7, cursor: "pointer", border: "none",
-                          background: tab === id ? C.afBlue : "transparent", color: tab === id ? "#fff" : C.ink }}
-                        onMouseEnter={(e) => { if (tab !== id) e.currentTarget.style.background = "#EEF1F5"; }}
-                        onMouseLeave={(e) => { if (tab !== id) e.currentTarget.style.background = "transparent"; }}>
-                        <Icon size={14} style={{ flexShrink: 0, color: tab === id ? "#fff" : C.afBlue }} /> {lbl}
-                      </button>))}
-                  </div>)}
-              </div>
-            );
-          })()}
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 5 }}>
+            {[["mark", "Mark", Plus], ["offset", "Offset", ArrowLeftRight], ["drill", "Drill", TrendingDown], ["exercise", "Exercises", FlaskConical],
+              ["ufr", "UFRs", ListChecks], ["caps", "Caps", Shield], ["analytics", "Analytics", BarChart3], ["scenarios", "Scenarios", GitCompare],
+              ["ai", "AI", Sparkles], ["import", "Import", Upload], ["log", "Log", ScrollText]].map(([id, lbl, Icon]) => (
+              <button key={id} onClick={() => setTab(id)}
+                style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 4, padding: "7px 2px", fontSize: 11.5, fontWeight: 600, borderRadius: 8, cursor: "pointer", whiteSpace: "nowrap",
+                  border: `1px solid ${tab === id ? C.afBlue : C.line}`, background: tab === id ? C.afBlue : C.panel, color: tab === id ? "#fff" : C.ink }}>
+                <Icon size={12} /> {lbl}
+              </button>))}
+          </div>
 
           <div style={{ background: C.panel, border: `1px solid ${C.line}`, borderRadius: 10, padding: 16 }}>
             {tab === "mark" && (
