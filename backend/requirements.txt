@@ -1,0 +1,6 @@
+openpyxl
+pandas
+fastapi
+uvicorn[standard]
+pytest
+httpx
